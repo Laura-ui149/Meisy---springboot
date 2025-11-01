@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Pastas</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="relatorios.css">
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <div class="tudo">
+
+    <div class="card">
+        <div class="parte1">
+  <p class="destaque">Painel de  <span class="vermelho">Relatórios Financeiros</span></p>
+  <h1 class="chamada">Gerencie suas finanças<br> com precisão e clareza.</h1> 
+  <p>Acompanhe o desempenho do seu negócio.</p>
+</div>
+        <div class="parte2">
+          <script
+  src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+  type="module"
+></script>
+
+<dotlottie-player
+  src="https://lottie.host/1c2cac41-0bf5-4e91-a3b0-cd7d01acc050/fwTm4CdAqK.lottie"
+  background="transparent"
+  speed="1"
+  style="width: 455px; height: 430px; align-items: center; margin-top: 200px;"
+  loop
+  autoplay
+></dotlottie-player>
+        </div>
+    </div>
+
+<div class="dentro">
+  <div class="menu-pastas">
+    <div class="aba ativa" data-alvo="vendas">Vendas</div>
+    <div class="aba" data-alvo="pagamentos">Pagamentos</div>
+  </div>
+
+  <!-- Aba Vendas -->
+  <div id="vendas" class="conteudo ativo">
+    <h2>Registro de Vendas Mensais</h2>
+    <form id="form-venda">
+      <select id="produto" required>
+        <option value="">Selecione um produto</option>
+      </select>
+      <input type="number" id="quantidade" placeholder="Quantidade" required>
+      <input type="number" id="valor" placeholder="Valor Unitário (R$)" step="0.01" required>
+      <input type="date" id="data" required>
+      <button type="submit">Registrar Venda</button>
+    </form>
+
+    <table id="tabela-vendas">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Quantidade</th>
+          <th>Valor Unitário (R$)</th>
+          <th>Valor Total (R$)</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="resumo">Total Adquirido: R$ <span id="total">0.00</span></div>
+</div>
+
+  <!-- Outras Abas -->
+  <div id="pagamentos" class="conteudo">
+  <h2>Registro de Pagamentos</h2>
+
+  <!-- Custos Fixos -->
+  <h3>Custos Fixos</h3>
+  <form id="form-fixo">
+    <input type="text" id="nome-fixo" placeholder="Nome do custo fixo" required>
+    <input type="number" id="valor-fixo" placeholder="Valor (R$)" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <table id="tabela-fixo">
+    <thead>
+      <tr><th>Nome</th><th>Valor (R$)</th><th>Ações</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="resumo">Total Fixo: R$ <span id="total-fixo">0.00</span></div>
+
+  <!-- Controle de Boletos/Impostos -->
+  <h3 style="margin-top: 40px;">Alertas de Pagamento</h3>
+  <form id="form-alerta">
+    <select id="tipo-alerta">
+      <option>Boleto</option>
+      <option>Imposto</option>
+    </select>
+    <input type="text" id="nome-alerta" placeholder="Nome do boleto ou imposto" required>
+    <label>Data de Emissão:</label>
+    <input type="date" id="data-emissao" required>
+    <label>Data de Vencimento:</label>
+    <input type="date" id="data-vencimento" required>
+    <select id="status-pagamento">
+      <option>Pago</option>
+      <option>Pendente</option>
+    </select>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <table id="tabela-alertas">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Nome</th>
+        <th>Emissão</th>
+        <th>Vencimento</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</div>
+</div>
+ <script src="relatorios.js">
+  </script>
+
+
+</body>
+</html>

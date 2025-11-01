@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEISY Dashboard</title>
+
+  <!-- Chart.js para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="relatorios.css" />
+  <link rel="stylesheet" href="perfil.css" />
+  <link rel="stylesheet" href="form.css" />
+  
+</head>
+<body>
+  <div class="menuToggle"></div>
+
+  <!-- Menu Lateral -->
+  <div class="sidebar">
+    <ul>
+      <!-- Logo -->
+      <li class="logo" style="--bg:#FFD700;">
+        <a href="#">
+          <div class="icon"><ion-icon name="fish-outline"></ion-icon></div>
+          <div class="text">MEISY</div>
+        </a>
+      </li>
+
+      <!-- Lista de opções do menu -->
+      <div class="Menulist">
+        <li style="--bg:#6391EE;" class="active">
+          <a href="#" class="menu-link" data-target="home">
+            <div class="icon"><ion-icon name="home-outline"></ion-icon></div>
+            <div class="text">Home</div>
+          </a>
+        </li>
+ 
+
+        <li style="--bg:#6391EE;">
+          <a href="#" class="menu-link" data-target="form">
+           <div class="icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+            <div class="text">Relatórios</div>
+          </a>
+        </li>
+        <li style="--bg:#6391EE;">
+          <a href="#" class="menu-link" data-target="relatorios">
+            <div class="icon"><ion-icon name="bar-chart-outline"></ion-icon></div>
+            <div class="text">Finanças</div>
+          </a>
+        </li>
+        <li style="--bg:#6391EE;">
+          <a href="#" class="menu-link" data-target="index">
+            <div class="icon"><ion-icon name="calendar-outline"></ion-icon></div>
+            <div class="text">Agenda</div>
+          </a>
+        </li>
+        
+        <li style="--bg:#6391EE;">
+          <a href="#" class="menu-link" data-target="perfil">
+            <div class="icon"><ion-icon name="person-outline"></ion-icon></div>
+            <div class="text">Perfil</div>
+          </a>
+        </li>
+      </div>
+
+      <!-- Rodapé do menu -->
+      <div class="bottom">
+        <li style="--bg:#612F75;">
+          <a href="#">
+            <div class="icon">
+              
+            </div>
+          </a>
+        </li>
+        <li style="--bg:#FE654F;">
+          <a href="log.html">
+            <div class="text">Sair</div>
+            <div class="icon"><ion-icon name="log-out-outline"></ion-icon></div>
+          </a>
+        </li>
+      </div>
+    </ul>
+  </div>
+ 
+  <section id="home" class="section"> 
+     <iframe src="home.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+  </section>
+
+  <section id="form" class="section"> 
+     <iframe src="relatorios.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+  </section>
+
+  <section id="index" class="section">
+  <iframe src="index.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+</section>
+
+  <section id="relatorios" class="section"> 
+    <iframe src="form.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+</section>
+  </section>
+
+  <section id="perfil" class="section"> 
+      <iframe src="perfil.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+  </section>
+
+
+  <!-- Scripts adicionais -->
+  <script src="menu.js"></script>
+  <script src="perfil.js"></script>
+  <script src="form.js"></script>
+  <script src="relatorios.js"></script>
+  
+
+  
+  <!-- Ionicons -->
+   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const links = document.querySelectorAll('.menu-link[data-target="index"]');
+
+  links.forEach(link => {
+    link.addEventListener("click", function () {
+      const container = document.getElementById("agenda-container");
+
+      fetch("index.html")
+        .then(response => response.text())
+        .then(data => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(data, 'text/html');
+
+          // Seleciona apenas o conteúdo da agenda
+          const mainContent = htmlDoc.querySelector("main");
+
+          if (mainContent) {
+            container.innerHTML = "";
+            container.appendChild(mainContent);
+
+            // Recarrega o script JS da agenda
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = '/scripts/index.js';
+            document.body.appendChild(script);
+          } else {
+            container.innerHTML = "<p>Erro ao carregar agenda.</p>";
+          }
+        })
+        .catch(err => {
+          container.innerHTML = "<p>Erro ao carregar agenda.</p>";
+          console.error(err);
+        });
+    });
+  });
+});
+</script>
+
+</body>
+</html>

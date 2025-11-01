@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rancho&display=swap');
+
+*::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Esconde scrollbars no Firefox */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE e Edge antigos */
+}
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+:root{
+--crl: #fff;
+}
+body{
+    min-height: 100vh;
+    background: var(--crl);
+}
+
+.sidebar{
+    position: fixed;
+    z-index: 9999; 
+    width: 80px;
+    height: 100vh;
+    background-color: #01406D;
+    transition: 0.5s;
+    padding-left: 10px;
+    overflow: hidden;
+}
+
+.sidebar ul{
+    position: relative;
+    height: 100vh;
+}
+.sidebar ul li{
+    list-style: none;
+    position: relative;
+}
+.sidebar a {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    padding: 0; /* Remove o padding lateral */
+  }
+  
+.sidebar.active{
+    width: 300px;
+   
+}
+
+.sidebar ul li.logo{
+    margin-bottom: 50px;
+}
+
+.sidebar ul li.logo .icon{
+    color: #ffffff;
+    font-size: 2em;
+}
+.sidebar ul li.logo .text {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--crl);
+}
+.sidebar ul li a{
+    position: relative;
+    display: flex;
+    white-space: nowrap;
+    text-decoration: none;
+     margin: 10px auto;
+}
+
+.sidebar ul li a .icon{
+    position: relative;
+    display:flex ;
+    justify-content: center;
+    align-items: center;
+    min-width: 60px; 
+    height: 70px;
+    font-size: 1.5em;
+    color: #ffffff;
+    transition: 0.5s;
+   
+}
+.sidebar ul li.active a .icon{
+    color: #fff;
+}
+.sidebar ul li.active a .icon::before{
+    content: '';
+    position: absolute;
+    inset: 5px;
+    width: 50px;
+    height: 50px;
+    background: var(--bg);
+    border-radius: 50%;
+    transition: 0.5s;
+    
+}
+.sidebar ul li:hover.active a .icon::before{
+    background: #fff;
+}
+.sidebar ul li a .text{
+    position: relative;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    color:#ffffff;
+    padding-left: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    transition: 0.5s;
+}
+.sidebar ul li.active a .text{
+    color: var(--bg);
+}
+.sidebar ul li a .text:hover,
+.sidebar ul li a .icon:hover{
+    color:var(--bg);
+}
+.bottom {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    gap: 60px;
+}
+.imgBx {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.imgBx img {
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar ul li.active{
+    background: var(--crl);
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+}
+.sidebar ul li.active::before{
+    background: var(--crl);
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background:transparent;
+    border-bottom-right-radius: 20px;
+    box-shadow: 5px 5px 0 5px var(--crl);
+}
+.sidebar ul li.active::after{
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background:transparent;
+    border-top-right-radius: 20px;
+    box-shadow: 5px -5px 0 5px var(--crl);
+}
+
+
+.sidebar.active .bottom {
+    justify-content: flex-start; /* Alinhado à esquerda quando expandida */
+    padding-left: 20px;
+}
+.menuToggle{
+    position: fixed;
+    top:25px;
+    right:24px;
+    width:50px;
+    height:50px;
+    background-color:#01406D ;
+    z-index: 1000;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    
+}
+.menuToggle::before{
+    content: '';
+    position: absolute;
+    width:30px ;
+    height:3px;
+    background: #fff;
+    transform: translateY(-9px);
+    transition: 0.5s;
+    box-shadow: 0 9px 0 #fff;
+}
+.menuToggle::after{
+    content: '';
+    position: absolute;
+    width:30px ;
+    height:3px;
+    background: #fff;
+    transform: translateY(9px);
+    transition: 0.5s;
+  
+}
+.menuToggle.active::before{
+    transform: translateY(0px) rotate(45deg);
+    box-shadow: 0 0 0 #fff;
+}
+.menuToggle.active::after{
+    transform: translateY(0px) rotate(-45deg);
+    box-shadow: 0 0 0 #fff;
+}
+
+
+
+.section {
+  display: none;
+  
+}
+
+.section.active {
+  display: block;
+}
+/* Mantém seu CSS atual, só adiciono isso no final: */
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .sidebar {
+      width: 60px; /* sidebar mais estreita no tablet */
+      overflow-x: hidden;
+    }
+    .sidebar.active {
+      width: 50vw; /* sidebar ativa ocupa metade da tela */
+      max-width: 300px; /* limite máximo */
+    }
+  
+    .sidebar ul li a .text {
+      font-size: 0.85em;
+      padding-left: 10px;
+      letter-spacing: 0.3em;
+    }
+  
+    .menuToggle {
+      width: 45px;
+      height: 45px;
+      top: 20px;
+      right: 20px;
+    }
+  
+    .menuToggle::before, .menuToggle::after {
+      width: 25px;
+      height: 3px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .sidebar {
+      width: 50px;
+    }
+    .sidebar.active {
+      width: 70vw; /* maior para celular */
+      max-width: 280px;
+    }
+  
+    .sidebar ul li a {
+      height: 50px;
+    }
+  
+    .sidebar ul li a .icon {
+      min-width: 50px;
+      height: 50px;
+      font-size: 1.3em;
+    }
+  
+    .sidebar ul li a .text {
+      font-size: 0.75em;
+      padding-left: 8px;
+      letter-spacing: 0.25em;
+    }
+  
+    .menuToggle {
+      width: 40px;
+      height: 40px;
+      top: 15px;
+      right: 15px;
+    }
+    .menuToggle::before, .menuToggle::after {
+      width: 20px;
+    }
+  }
+  @media (max-width: 768px) {
+    /* Esconde todos os elementos irmãos depois da .grande-caixa */
+    .grande-caixa ~ * {
+      display: none !important;
+    }
+  }
+  
+  
+  /* Garante que o conteúdo da sidebar não crie scroll horizontal */
+  body, html {
+    overflow-x: hidden;
+  }
+  

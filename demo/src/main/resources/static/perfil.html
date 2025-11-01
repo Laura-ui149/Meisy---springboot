@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil MEI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="perfil.css">
+  <script
+  src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+  type="module"
+></script>
+</head>
+<body>
+  <div class="cards-grid">
+
+ 
+  
+  <div class="card" style="background-color: #01406D;">
+              <div class="container">
+                <div class="topo">
+                  
+                  <div class="foto-container">
+                    <img src="https://via.placeholder.com/150" class="foto-perfil" id="fotoPreview">
+                    <label for="fotoInput" class="editar-foto"><i class="fa fa-camera"></i></label>
+                    <input type="file" id="fotoInput" accept="image/*" hidden>
+                    <h2 id="nome">Nome do Usuário</h2>
+                  </div>
+                  <div class="box">
+                  <div class="info-container" id="infoView">
+                    <div class="info"><strong>Email:</strong> <span id="email">exemplo@email.com</span></div>
+                    <div class="info"><strong>Telefone:</strong> <span id="telefone">0000-0000</span></div>
+                    <div class="info"><strong>CPF:</strong> <span id="cpf">***.***.***-**</span></div>
+                    <div class="info"><strong>CNPJ:</strong> <span id="cnpj">00.000.000/0000-00</span></div>
+                    <div class="social-icons">
+                      <a href="#"><i class="fab fa-instagram"></i></a>
+                      <a href="#"><i class="fab fa-facebook"></i></a>
+                      <button onclick="toggleForm()" style="margin-left: 390px;">Editar</button>
+                    </div>
+                  </div> <div>
+                    
+                  </div>
+                </div>
+              </div>
+                <div id="formulario" class="formulario">
+                  <div class="form-grid">
+                    <div>
+                      <label for="nomeCompleto">Nome Completo</label>
+                      <input type="text" id="nomeCompleto" placeholder="Nome Completo">
+                    </div>
+                    <div>
+                      <label for="editEmail">Email</label>
+                      <input type="email" id="editEmail" placeholder="Email">
+                    </div>
+                    <div>
+                      <label for="editTelefone">Telefone</label>
+                      <input type="text" id="editTelefone" placeholder="Telefone">
+                    </div>
+                    <div>
+                      <label for="editCPF">CPF</label>
+                      <input type="text" id="editCPF" placeholder="CPF">
+                    </div>
+                    <div>
+                      <label for="editCNPJ">CNPJ</label>
+                      <input type="text" id="editCNPJ" placeholder="CNPJ">
+                    </div>
+                    <div>
+                      <label for="cep">CEP</label>
+                      <input type="text" id="cep" placeholder="CEP">
+                    </div>
+                    <div>
+                      <label for="cidade">Cidade</label>
+                      <input type="text" id="cidade" placeholder="Cidade">
+                    </div>
+                    <div>
+                      <label for="estado">Estado</label>
+                      <input type="text" id="estado" placeholder="Estado">
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 20px;">
+                    <button onclick="salvar()">Salvar</button>
+                    <button onclick="toggleForm()">Cancelar</button>
+                  </div>
+                </div>
+              </div>
+  </div>
+
+<div class="card">
+    <div class="otavio-registro-final" style=" max-height: 300px; overflow-y: auto;">
+  <h2>Registro de Produtos</h2>
+  <table id="tabelaRegistroProdutos" class="otavio-tabela-registro">
+    <thead>
+      <tr>
+        <th>Nome do Produto</th>
+        <th>Custo de Produção (R$)</th>
+        <th>Custo de Venda (R$)</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+    </tbody>
+  </table>
+
+</div>
+  </div>
+  
+  
+ 
+
+</div>
+   <div style="width: 1520px; border-radius: 20px; margin-left: 105px; background:#effaff ; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; overflow: hidden;">
+ <div style="flex: 1; padding: 20px 40px;">
+    <h2 style="font-family:'Times New Roman', Times, serif, 'Arial Narrow', Arial, sans-serif, sans-serif;letter-spacing: 1px; color: #01406D; font-size: 40px; font-weight: bold; line-height: 1.2; margin-bottom: 20px;">
+      GERENCIE SEU PERFIL<br>COM FACILIDADE
+    </h2>
+    <p style="font-size: 17px; color: #333; margin-bottom: 20px;">
+      Mantenha suas informações sempre atualizadas e acompanhe seus dados com segurança e praticidade. Dessa forma, você garante maior controle sobre sua vida financeira, evita imprevistos e toma decisões de forma mais rápida e confiável. Tenha tudo organizado em um só lugar, com a tranquilidade de saber que suas informações estão protegidas.
+    </p>
+   
+  </div>
+  <!-- Coluna da animação -->
+  <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+    <dotlottie-player
+      src="https://lottie.host/ccfae52a-c88a-4ce8-a4fe-c246c5c22ddf/zgxUXmYTX3.lottie"
+      background="transparent"
+      speed="1"
+      style="width: 100%; height: 100%; max-width: 500px;"
+      loop
+      autoplay
+    ></dotlottie-player>
+  </div>
+
+  <!-- Coluna do texto -->
+ 
+
+</div>
+
+<script src="perfil.js"></script>
+
+</body>
+</html>

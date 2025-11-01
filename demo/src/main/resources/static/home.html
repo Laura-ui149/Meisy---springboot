@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Template</title>
+  <link rel="stylesheet" href="home.css" /><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+  <div class="mei-welcome-card">
+  <div class="text-content">
+        <h2 id="greeting">Olá, <span class="highlight">Novo MEI!</span></h2>
+        <h1>Organize suas finanças com mais clareza e segurança</h1>
+        <p>Cuidar do seu dinheiro nunca foi tão fácil!</p>
+        <iframe class="cta-button transition-in hidden" src="form.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+        
+
+  </div>
+  <div class="image-content" >
+    <img id="cardImage" src="img/1_jpg by ZhangFan.jpg" 
+       alt="Ilustração" />
+  </div>
+</div>
+ <div class="container">
+        <div class="box">
+          <div class="icon"><span>01</span></div>
+          <div class="content">
+            <h3>Identidade MEI </h3>
+            <p>Entenda o que é ser MEI Individual, direitos, deveres e benefícios.</p>
+              <!-- <a href="#">Ver mais</a> -->
+          </div>
+        </div>
+        <div class="box">
+          <div class="icon"><span>02</span></div>
+          <div class="content">
+            <h3>Gestão Financeira</h3>
+            <p>Organize suas receitas, despesas e metas financeiras com controle.</p>
+            <!-- <a href="#">Ver mais</a> -->
+          </div>
+        </div>
+      
+        <div class="box">
+          <div class="icon"><span>03</span></div>
+          <div class="content">
+            <h3>Relatórios e Tributos</h3>
+            <p>Emita relatórios e acompanhe o pagamento de impostos em dia.</p>
+             <!-- <a href="#">Ver mais</a> -->
+          </div>
+        </div>
+     
+      <div class="box">
+          <div class="icon"><span>04</span></div>
+          <div class="content">
+            <h3>Gestão do Tempo </h3>
+            <p>Mantenha seus compromissos, tarefas e prazos sempre sob controle.</p>
+             <!-- <a href="#">Ver mais</a> -->
+          </div>
+        </div>
+      </div>
+
+
+  <div class="grid-container" style="--espacamento: 24px; --altura: 180px;">
+    <div class="card color1">
+       <div class="calendar-container">
+        <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+         <div id="fraseMotivacional" class="frase-container">
+    </div>
+    </div>
+    <div class="card color2">
+      <div class="card-dica">
+    <div class="card-dica-texto">
+      <h2>Dica Financeira </h2>
+      <p id="dicaTexto">Carregando dica...</p>
+    </div>
+    <div class="card-dica-imagem">
+      <dotlottie-player
+  src="https://lottie.host/c56f4a37-0a61-46ef-aa50-1addb4693f9c/ZOSjvE7wud.lottie"
+  background="transparent"
+  speed="1"
+  style="width: 200px; height: 180px"
+  loop
+  autoplay
+></dotlottie-player>
+    </div>
+  </div>
+    </div>
+    <div class="card color3">
+         <h5>Lista de Afazeres</h5>
+
+      <!-- Adicionar tarefa sempre no topo -->
+      <div class="add-task">
+        <input type="text" id="new-task" placeholder="Nova tarefa..." />
+        <button onclick="addTask()">Adicionar</button>
+      </div>
+
+      <!-- Lista com rolagem -->
+      <div class="todo-container" id="todo-list">
+        <!-- Tarefas aparecem aqui -->
+      </div>
+     <dotlottie-player
+  src="https://lottie.host/55d50cc0-1883-41bd-9285-a59820992f58/ycmh7JBRdZ.lottie"
+  background="transparent"
+  speed="1"
+  style="width: 300px; height: 300px; align-self: end;
+  justify-self: end;
+  max-height: 60%;"
+  loop
+  autoplay
+></dotlottie-player>
+    </div>
+
+
+    <div class="card color4">
+      <h2 style="padding: 5px; color: #01406D;">Lucro Mensal</h2>
+        <canvas id="graficoMeta"></canvas>
+    </div>
+    
+  </div>
+<script
+  src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+  type="module"
+></script>
+</body>
+<script>
+setTimeout(() => {
+  const greeting = document.getElementById("greeting");
+  const title = document.querySelector(".mei-welcome-card h1");
+  const paragraph = document.querySelector(".mei-welcome-card p");
+  const image = document.getElementById("cardImage");
+  const button = document.getElementById("ctaButton");
+
+  const elements = [greeting, title, paragraph, image];
+
+  // Saída suave da primeira tela
+  elements.forEach(el => {
+    el.classList.remove("transition-in");
+    el.classList.add("transition-out");
+  });
+
+  setTimeout(() => {
+    // Troca de conteúdo
+    greeting.innerHTML = 'Não se <span class="highlight">esqueça</span>';
+    title.textContent = "No equilíbrio, o lucro começa!";
+    paragraph.textContent = " ⬅️    Descubra como calcular seu ponto de equilíbrio.";
+
+    image.src = "img/Modern Project Management Process Infographic Graph (2).png";
+    image.style.width = "800px";
+    image.style.position = "relative";
+    image.style.zIndex = "1";
+    image.style.padding = "0";
+    image.style.margin = "0";
+
+    // Exibe o botão
+    button.classList.remove("hidden");
+
+    // Força reflow
+    void greeting.offsetWidth;
+
+    // Entrada suave da segunda tela
+    [...elements, button].forEach(el => {
+      el.classList.remove("transition-out");
+      el.classList.add("transition-in");
+    });
+
+  }, 800); // tempo da animação de saída
+}, 10000); // espera inicial
+
+
+
+
+
+
+
+ // Lista de dicas — você pode colocar até 52 para cobrir o ano todo!
+    const dicas = [
+      "Separe suas finanças pessoais das do negócio. Use contas bancárias diferentes.",
+      "Anote todos os ganhos e gastos do seu negócio, mesmo os pequenos.",
+      "Faça um controle mensal do fluxo de caixa para saber se está no positivo.",
+      "Nunca misture o lucro com o capital de giro. Planeje seus reinvestimentos.",
+      "Defina um pró-labore justo para você, como se fosse o salário de um funcionário.",
+      "Precifique corretamente: leve em conta custos fixos, variáveis e margem de lucro.",
+      "Tenha uma reserva financeira para emergências e meses de baixa nas vendas.",
+      "Use ferramentas digitais (planilhas ou apps) para acompanhar seu financeiro.",
+      "Pague o DAS do MEI em dia para evitar multas e manter os benefícios ativos.",
+      "Revise seus preços pelo menos a cada 6 meses, de acordo com os custos do mercado."
+    ];
+
+    // Calcula a semana atual do ano
+    function getSemanaDoAno() {
+      const hoje = new Date();
+      const primeiroDiaDoAno = new Date(hoje.getFullYear(), 0, 1);
+      const diasPassados = Math.floor((hoje - primeiroDiaDoAno) / (24 * 60 * 60 * 1000));
+      return Math.floor(diasPassados / 7);
+    }
+
+    const semanaAtual = getSemanaDoAno();
+    const dicaIndex = semanaAtual % dicas.length; // Gira dentro do array de dicas
+    const dicaTexto = dicas[dicaIndex];
+
+    document.getElementById('dicaTexto').textContent = dicaTexto;
+
+
+function calcularLucroMensal(vendas) {
+  const meses = Array.from({length: 12}, () => ({lucro: 0}));
+
+  vendas.forEach(venda => {
+    const dataVenda = new Date(venda.data);
+    const mes = dataVenda.getMonth();
+    const valorVenda = venda.valor;
+    const custoUnitario = venda.produto.custoProducao;
+    const custoTotal = custoUnitario * venda.quantidade;
+
+    const lucroVenda = valorVenda - custoTotal;
+    meses[mes].lucro += lucroVenda;
+  });
+
+  return meses.map(m => Math.round(m.lucro));
+}
+
+fetch("/venda")
+  .then(res => res.json())
+  .then(vendas => {
+    const lucroPorMes = calcularLucroMensal(vendas);
+
+    // Pega mês atual (0=janeiro, 11=dezembro)
+    const mesAtual = new Date().getMonth();
+
+    // Labels só até o mês atual
+    const labels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'].slice(0, mesAtual+1);
+
+    // Dados só até o mês atual
+    const dadosLucro = lucroPorMes.slice(0, mesAtual+1);
+
+    // Agora desenha o gráfico
+    const ctx = document.getElementById('graficoMeta').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Lucro Mensal',
+          data: dadosLucro,
+          fill: true,
+          borderColor: '#01406D',
+          backgroundColor: '#A1D5F6',
+          tension: 0.4,
+          pointRadius: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: '#fff',
+            borderColor: '#ccc',
+            borderWidth: 1,
+            titleColor: '#333',
+            bodyColor: '#333',
+            titleFont: { weight: 'bold' },
+            padding: 10
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              stepSize: 100,
+              callback: value => 'R$ ' + value,
+              color: '#999'
+            },
+            grid: {
+              color: '#eee'
+            }
+          },
+          x: {
+            ticks: {
+              color: '#999'
+            },
+            grid: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+  });
+
+
+// const ctx = document.getElementById('graficoMeta').getContext('2d');
+
+//     new Chart(ctx, {
+//       type: 'line',
+//       data: {
+//         labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+//         datasets: [{
+//           label: 'Meta atingida',
+//           data: [3000, 5000, 4000, 7000, 6000, 4500, 8000],
+//           fill: true,
+//           borderColor: 'rgba(124, 58, 237, 1)',
+//           backgroundColor: 'rgba(124, 58, 237, 0.1)',
+//           tension: 0.4,
+//           pointRadius: 0
+//         }]
+//       },
+//       options: {
+//         responsive: true,
+//         plugins: {
+//           legend: {
+//             display: false
+//           },
+//           tooltip: {
+//             backgroundColor: '#fff',
+//             borderColor: '#ccc',
+//             borderWidth: 1,
+//             titleColor: '#333',
+//             bodyColor: '#333',
+//             titleFont: { weight: 'bold' },
+//             padding: 10
+//           }
+//         },
+//         scales: {
+//           y: {
+//             beginAtZero: true,
+//             ticks: {
+//               callback: value => 'R$ ' + value,
+//               color: '#999'
+//             },
+//             grid: {
+//               color: '#eee'
+//             }
+//           },
+//           x: {
+//             ticks: {
+//               color: '#999'
+//             },
+//             grid: {
+//               display: false
+//             }
+//           }
+//         }
+//       }
+//     });
+
+  function getGreeting() {
+    const now = new Date();
+    const hour = now.getHours();
+    let greeting = 'Olá';
+
+    if (hour >= 5 && hour < 12) {
+      greeting = 'Bom dia';
+    } else if (hour >= 12 && hour < 18) {
+      greeting = 'Boa tarde';
+    } else {
+      greeting = 'Boa noite';
+    }
+
+    document.getElementById('greeting').innerHTML = `${greeting}, <span class="highlight">Novo MEI!</span>`;
+  }
+ 
+    //calendario//
+    const calendarGrid = document.getElementById('calendarGrid');
+    let currentDate = new Date();
+
+    const frases = {
+  0: "Domingo é dia de renovar as energias, desacelerar e se conectar com o que te faz bem.",
+  1: "Segunda-feira chegou! Comece a semana com o pé direito e com o coração cheio de propósito.",
+  2: "Terça é o momento de manter o ritmo e avançar com coragem rumo aos seus objetivos.",
+  3: "Quarta-feira pede equilíbrio: respire fundo, mantenha o foco e cuide de você.",
+  4: "Quinta é perfeita para revisar planos, organizar ideias e seguir com firmeza no que acredita.",
+  5: "Sexta-feira é dia de celebrar cada conquista da semana, por menor que ela pareça.",
+  6: "Sábado é tempo de descanso, autocuidado e de recarregar as energias com o que te faz feliz."
+};
+
+    function startOfWeek(date) {
+      const d = new Date(date);
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      return new Date(d.setDate(diff));
+    }
+
+   function formatDate(date) {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${day}/${month}`;
+}
+
+function updateCalendar() {
+  const oldColumns = [...calendarGrid.children];
+
+  oldColumns.forEach((col) => {
+    col.classList.add('fade-out');
+    setTimeout(() => col.remove(), 300);
+  });
+
+  const start = startOfWeek(currentDate);
+  const hoje = new Date().toDateString();
+  const fraseDiv = document.getElementById("fraseMotivacional");
+  let fraseHoje = "";
+
+  setTimeout(() => {
+    for (let i = 0; i < 7; i++) {
+      const date = new Date(start);
+      date.setDate(start.getDate() + i);
+      const col = document.createElement('div');
+      col.classList.add('day-column');
+
+      const isToday = date.toDateString() === hoje;
+      if (isToday) {
+        col.classList.add('today');
+        fraseHoje = frases[date.getDay()];
+      }
+
+      const weekDay = date.toLocaleDateString('pt-BR', { weekday: 'short' })
+        .replace('.', '')
+        .toUpperCase();
+
+      const dayAndMonth = formatDate(date);
+
+      col.innerHTML = `<div class="day-number">${weekDay}</div><h3>${dayAndMonth}</h3>`;
+      calendarGrid.appendChild(col);
+    }
+
+    fraseDiv.textContent = fraseHoje;
+  }, 300);
+}
+
+    // Substitua a função updateCalendar() por esta nova versão:
+function updateCalendar() {
+  const oldColumns = [...calendarGrid.children];
+  
+  // Aplica animação de saída antes de atualizar
+  oldColumns.forEach((col, i) => {
+    col.classList.add('fade-out');
+    setTimeout(() => col.remove(), 300); // Remove após a animação
+  });
+
+  const start = startOfWeek(currentDate);
+  const hoje = new Date().toDateString();
+  const fraseDiv = document.getElementById("fraseMotivacional");
+  let fraseHoje = "";
+
+  setTimeout(() => {
+    for (let i = 0; i < 7; i++) {
+      const date = new Date(start);
+      date.setDate(start.getDate() + i);
+      const col = document.createElement('div');
+      col.classList.add('day-column');
+
+      const isToday = date.toDateString() === hoje;
+      if (isToday) {
+        col.classList.add('today');
+        fraseHoje = frases[date.getDay()];
+      }
+
+      const diasSemana = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+      const weekDay = diasSemana[date.getDay()];
+      const dayAndMonth = formatDate(date);
+
+      col.innerHTML = `<div class="day-number">${weekDay}</div><h3>${dayAndMonth}</h3>`;
+      calendarGrid.appendChild(col);
+    }
+
+    fraseDiv.textContent = fraseHoje;
+  }, 300); // Espera a animação de saída antes de inserir
+}
+
+    // Navegação por clique e toque
+    let startX = 0;
+    let isDown = false;
+
+    calendarGrid.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX;
+    });
+
+    calendarGrid.addEventListener('mouseup', (e) => {
+      if (!isDown) return;
+      const diff = startX - e.pageX;
+      if (diff > 50) currentDate.setDate(currentDate.getDate() + 7);
+      if (diff < -50) currentDate.setDate(currentDate.getDate() - 7);
+      updateCalendar();
+      isDown = false;
+    });
+
+    calendarGrid.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    calendarGrid.addEventListener('touchend', (e) => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (diff > 50) currentDate.setDate(currentDate.getDate() + 7);
+      if (diff < -50) currentDate.setDate(currentDate.getDate() - 7);
+      updateCalendar();
+    });
+
+    updateCalendar();
+
+    //todolist
+
+     const todoList = document.getElementById('todo-list');
+
+    function addTask() {
+      const input = document.getElementById('new-task');
+      const text = input.value.trim();
+      if (text === '') return;
+
+      const item = document.createElement('div');
+      item.className = 'todo-item';
+      item.innerHTML = `
+        <span>${text}</span>
+        <div class="todo-buttons">
+          <button onclick="toggleDone(this)">✔</button>
+          <button onclick="removeTask(this)">✖</button>
+        </div>
+      `;
+      todoList.appendChild(item);
+      input.value = '';
+    }
+
+    function toggleDone(button) {
+      const item = button.closest('.todo-item');
+      item.classList.toggle('completed');
+    }
+
+    function removeTask(button) {
+      const item = button.closest('.todo-item');
+      item.style.animation = 'fadeOut 0.3s forwards';
+      setTimeout(() => item.remove(), 300);
+    }
+
+</script>
+
+</html>
+
+</html>

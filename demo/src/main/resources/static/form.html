@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora - Ponto de Equilíbrio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="form.css">
+   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <script
+  src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+  type="module"
+></script>
+  <div class="container">
+   
+          <div class="highlight-container">
+          <div class="card-content">
+                  <dotlottie-player
+              src="https://lottie.host/d3171dfa-23be-4914-a7cb-da399d06cca2/eUIVHZ0ZdZ.lottie"
+              background="transparent"
+              speed="1"
+              style="width: 300px; height: 300px; margin-left: 10px;"
+              loop
+              autoplay
+            ></dotlottie-player>
+          <div class="text-button-group">
+            <h3 style="color:#01406D">Transforme números em decisões inteligentes</h1>
+            <p style="color: black; justify-content: flex-end;font-size:large;">Com Finanças, você tem controle, clareza e estratégia<br> para alcançar seus objetivos com confiança.</p>
+
+            <button onclick="openInfo()">Informe-se</button>
+          </div>
+        </div>
+        </div>
+
+      <div class="big-info-box" id="infoBox">
+  <span class="close-btn" onclick="closeInfo()">✖</span>
+  <h2>Informações importantes para começar</h2>
+
+  <div class="info-section">
+    <h3>💼 Custos Fixos</h3>
+    <p>
+      São os gastos que você tem independentemente do quanto produz ou vende. Eles não mudam mês a mês com a produção.
+    </p>
+    <ul>
+      <li>🏢 Aluguel</li>
+      <li>💡 Contas fixas (luz, internet, telefone)</li>
+      <li>👥 Salários de funcionários fixos</li>
+      <li>🧾 Assinaturas de sistemas ou plataformas</li>
+    </ul>
+    <p><strong>Importante:</strong> Esses custos devem ser considerados no cálculo do ponto de equilíbrio e do lucro.</p>
+  </div>
+
+  <div class="info-section">
+    <h3>📦 Custos Variáveis</h3>
+    <p>
+      São os custos que variam de acordo com a produção ou vendas. Quanto mais você vende, mais esses custos aumentam.
+    </p>
+    <ul>
+      <li>🎨 Matéria-prima</li>
+      <li>👷 Mão de obra por peça</li>
+      <li>📦 Embalagem</li>
+      <li>💳 Taxas de pagamento por venda</li>
+    </ul>
+    <p><strong>Dica:</strong> Saber separar os custos fixos dos variáveis te ajuda a precificar com inteligência.</p>
+  </div>
+
+  <div class="info-section">
+    <h3>💰 Custo de Venda</h3>
+    <p>
+      Representa todos os gastos para que um produto chegue até o cliente. Inclui:
+    </p>
+    <ul>
+      <li>📦 Embalagem</li>
+      <li>🚚 Frete</li>
+      <li>💳 Taxas e comissões</li>
+      <li>📱 Divulgação e marketing</li>
+    </ul>
+    <p><strong>Resumo:</strong> É parte do custo variável e afeta diretamente o lucro de cada unidade vendida.</p>
+  </div>
+
+  <div class="info-section">
+    <h3>🏭 Custo de Fabricação</h3>
+    <p>
+      É o total gasto para produzir um item. Inclui matéria-prima, mão de obra, energia e processos diretos.
+    </p>
+    <ul>
+      <li>🧱 Matéria-prima</li>
+      <li>🔧 Insumos e peças</li>
+      <li>⚙️ Mão de obra direta</li>
+      <li>⚡ Energia da produção</li>
+    </ul>
+    <p><strong>Importante:</strong> É base para definir o preço mínimo de venda.</p>
+  </div>
+
+  <div class="info-section">
+    <h3>⚖️ Ponto de Equilíbrio</h3>
+    <p>
+      É o ponto onde suas receitas cobrem exatamente todos os custos. A partir daqui, você começa a lucrar.
+    </p>
+    <p>
+      <strong>Fórmula:</strong><br>
+      <code>Ponto de equilíbrio = Custos Fixos / (Preço de venda - Custo Variável)</code>
+    </p>
+    <p>
+      <strong>Exemplo:</strong><br>
+      Se seus custos fixos são R$ 1.000 e você lucra R$ 40 por produto, precisa vender <strong>25 unidades</strong> para atingir o equilíbrio.
+    </p>
+  </div>
+
+  <div class="info-section">
+    <h3>📈 Lucro</h3>
+    <p>
+      É o que sobra após pagar todos os custos. É o objetivo final de qualquer negócio saudável.
+    </p>
+    <ul>
+      <li>💵 <strong>Lucro Bruto:</strong> Receita - Custos Variáveis</li>
+      <li>🏠 <strong>Lucro Líquido:</strong> Receita - (Fixos + Variáveis)</li>
+    </ul>
+    <p>
+      <strong>Exemplo:</strong><br>
+      Receita: R$ 5.000 | Custo variável: R$ 2.000 | Custos fixos: R$ 1.000<br>
+      <strong>Lucro líquido: R$ 2.000</strong>
+    </p>
+  </div>
+
+  <div class="info-section">
+    <h3>📊 Margem de Lucro</h3>
+    <p>
+      A margem de lucro mostra quanto você ganha proporcionalmente em cada venda.
+    </p>
+    <p>
+      <strong>Fórmula:</strong><br>
+      <code>Margem (%) = (Lucro / Preço de Venda) × 100</code>
+    </p>
+    <p>
+      <strong>Exemplo:</strong><br>
+      Se você vende por R$ 100 e tem R$ 30 de lucro:<br>
+      <code>(30 / 100) × 100 = 30%</code> de margem de lucro.
+    </p>
+    <p><strong>Nota:</strong> Margens saudáveis variam conforme o setor, mas uma boa referência está entre 20% e 50%.</p>
+  </div>
+</div>
+
+ <!-- Ponto de Equilíbrio -->
+     <div class="grande-caixa">
+<!-- Formulário Caixa -->
+<div class="caixa-equilibrio">
+  <h2> Ponto de Equilíbrio</h2>
+
+  <!-- Campo de data -->
+  <div class="input-group">
+    <input type="date" id="dataAtual">
+  </div>
+
+  <!-- Formulário -->
+  <form id="formEquilibrio">
+    <div class="input-group">
+      <input type="number" id="custosFixos" placeholder="Custos Fixos (R$)">
+      <input type="number" id="custosVariaveis" placeholder="Custos Variáveis por unidade (R$)">
+    </div>
+    <div class="input-group">
+      <input type="number" id="precoVenda" placeholder="Preço de Venda por unidade (R$)">
+    </div>
+    <button type="button" onclick="calcularEquilibrio()" class="botao-calcular-equilibrio">Calcular</button>
+    <div id="resultadoEquilibrio"></div>
+
+
+  </form>  
+</div>
+
+<!-- Caixa Separada do Gráfico -->   
+ <div class="card card-tabela-equilibrio">
+  <h2> Registro do Ponto de Equilíbrio</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Fixos (R$)</th>
+        <th>Variáveis (R$)</th>
+        <th>Preço Venda (R$)</th>
+        <th>Ponto de Equilíbrio</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaEquilibrioBody">
+      <!-- Linhas inseridas via JS -->
+    </tbody>
+  </table>
+</div> 
+
+<div class="card">
+  <h2>Calculadora de Pró-Labore</h2>
+
+  <div class="input-group">
+    <label for="lucro" style="  font-family: sans-serif;""> Lucro Líquido <br><span style="background-color: #b5cde0;color: black;border-radius: 10px;font-size: small;">(Valor que sobrou após pagar todas as despesas do mês.)</span></label>
+   
+    <input type="number" id="lucro" placeholder="Ex: 5000"> 
+   
+
+  </div>
+
+  <div class="input-group">
+    <label for="porcentagem"style="  font-family: sans-serif;"> Porcentagem de Retirada<br><span style="background-color: #b5d4e0;color: black;border-radius: 10px;font-size: small;">(Percentual do lucro que você deseja retirar como salário.)</span> </label>
+    <input type="number" id="porcentagem" placeholder="Ex: 30">
+  </div>
+  <div class="ruivo">
+  <button onclick="calcularProLabore()"style="  font-family: sans-serif;">Calcular Pró-Labore</button>
+
+  <div class="result" id="resultado"></div>
+
+ </div>
+</div>
+
+
+ 
+    </div>
+    </div>
+  </div>
+</div>
+</div>
+
+  <div class="otavio-section-container"> <!-- CADASTRO PRODUTO-->
+    <div class="otavio-section">
+      <h2>Cadastro de Produto</h2>
+
+      <div class="otavio-input-group">
+        <label for="otavioNomeProduto">Nome do Produto:</label>
+        <input type="text" id="otavioNomeProduto" placeholder="Digite o nome do produto" />
+      </div>
+ <label for="otavioCampoManualCustoProducao">Custo de produção unitária:</label>
+      <div class="otavio-input-group">
+       
+        <input type="number" id="otavioCampoCustoUnitarioManual" placeholder="Digite o valor diretamente" />
+        <h3>ou</h3>
+       <button id="otavio-toggle-btn" class="otavio-toggle-btn" onclick="otavioAbrirSecaoCalculo('otavioSecaoCustoProducao')">
+        Calcular custo de produção unitária →
+      </button>
+    
+    </div>
+
+     
+<label for="otavioCampoManualCustoVenda">Custo de venda:</label>
+      <div class="otavio-input-group">
+        
+        <input type="number" id="otavioCampoManualCustoVenda" placeholder="Digite o valor diretamente" />
+        <h3>ou</h3>
+      <button class="otavio-toggle-btn" onclick="otavioAbrirSecaoCalculo('otavioSecaoCustoVenda')">
+        Calcular custo de venda unitária →
+      </button>
+       </div>
+
+     
+      <div style="text-align:right;">
+        <button class="otavio-btn-default" onclick="otavioRegistrarProduto()">Registrar Produto</button>
+      </div>
+
+    </div>
+    
+<div class="otavio-img">
+ 
+        <img src="img/1_jpg by ZhangFan.jpg" alt="">
+      </div>
+    <!-- CÁLCULO CUSTO PRODUÇÃO -->
+      <div id="otavioSecaoCustoProducao" class="otavio-form-calc-section">
+        <div class="otavio-input-group">
+          <label for="otavioCampoMateriaPrima">Matéria-prima (R$):</label>
+          <input type="number" id="otavioCampoMateriaPrima" />
+        </div>
+        <div class="otavio-input-group">
+          <label for="otavioCampoMaoDeObra">Mão de obra (R$):</label>
+          <input type="number" id="otavioCampoMaoDeObra" />
+        </div>
+        <div class="otavio-input-group">
+          <div class="card">
+    <h2>Custos variáveis</h2>
+
+    <div class="inputs">
+      <input type="text" id="nome" placeholder="Nome do custo variável">
+      <input type="number" step="0.01" id="valor" class="valor" placeholder="Valor">
+      <button id="btnAdicionar" onclick="adicionarCustoVariavel()">+</button>
+      <button id="btnSalvar" style="display:none; background: green;">✔</button>
+    </div>
+
+    <div class="lista" id="listaCustos"></div>
+
+    <div class="otavioCampoDespesasVariaveis">
+      <span>Total de custos variáveis</span>
+      <input type="text" id="otavioCampoDespesasVariaveis" value="R$0,00" readonly>
+    </div>
+  </div>
+        </div>
+        <button class="otavio-btn-default" onclick="otavioExecutarCalculoProducao()">Calcular custo unitário</button>
+      </div><!-- CÁLCULO CUSTO PRODUÇÃO -->
+
+    <!-- CUSTO VENDA-->
+    <div id="otavioSecaoCustoVenda" class="otavio-form-calc-section">
+        <div class="otavio-input-group">
+          <label for="otavioCampoCustoUnitarioVenda">Custo de produção unitária (R$):</label>
+          <input type="number" id="otavioCampoCustoUnitarioVenda" />
+        </div>
+        <div class="otavio-input-group">
+          <label for="otavioCampoMargemLucro">Margem de lucro (%):</label>
+          <input type="number" id="otavioCampoMargemLucro" />
+        </div>
+        <button class="otavio-btn-default" onclick="otavioExecutarCalculoVenda()">Calcular custo de venda</button>
+<div class="otavio-card-dica" style="margin-top: 26px; padding: 16px; background-color: #f9f9f9; border-left: 4px solid #612F75; border-radius: 8px;">
+  <strong>Dica:</strong> A margem de lucro ideal varia conforme seu mercado. Analise os preços da concorrência e os valores percebidos pelo cliente antes de definir o preço final de venda.
+</div>
+      </div><!-- CUSTO VENDA-->
+</div> <!-- CADASTRO PRODUTO-->
+
+
+    <!-- TABELA DE REGISTRO FINAL -->
+<div class="otavio-registro-final">
+  <h2>Registro de Produtos</h2>
+  <table id="tabelaRegistroProdutos" class="otavio-tabela-registro">
+    <thead>
+      <tr>
+        <th>Nome do Produto</th>
+        <th>Custo de Produção (R$)</th>
+        <th>Custo de Venda (R$)</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Linhas serão inseridas dinamicamente -->
+    </tbody>
+  </table>
+</div>
+
+  
+ 
+   
+
+  <script src="form.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<style>
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .container {
+      background-color: #fff;
+      width: 700px;
+      margin-top: 20px;
+      margin-left: 85px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .foto-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.foto-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.foto-perfil {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+.foto-perfil:hover {
+  transform: scale(1.05);
+}
+
+.editar-foto {
+  width: 32px;
+  margin-left: 80px;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #197278;
+  color: white;
+  padding: 6px ;
+  border-radius: 20px;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.editar-foto:hover {
+  background: #145e64;
+  transform: translateX(-50%) scale(1.05);
+}
+
+.foto-container h2 {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: #333;
+  text-transform: capitalize;
+}
+
+
+    .info-container {
+      flex: 1;
+      min-width: 260px;
+       margin-left: 30px;
+    }
+
+    .info {
+      margin-bottom: 8px;
+      font-size: 17px;
+      line-height: 25px;
+    }
+
+    .social-icons a {
+      margin-right: 12px;
+      color: #FE654F;
+      font-size: 20px;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #197278;
+      transform: scale(1.2);
+    }
+
+    .formulario {
+      display: none;
+      text-align: end;
+      margin-top: 30px;
+      margin-left: 30px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .formulario input {
+      text-align: end;
+      padding: 10px;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      transition: border 0.2s;
+    }
+
+    .formulario input:focus {
+      border: 1px solid #197278;
+      outline: none;
+    }
+
+    button {
+      background-color: #197278;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #145e64;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 700px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .topo {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+.box{
+  display: flex;
+  background-color: #145d641e;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+
+
+
+
+
+
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ← apenas 2 colunas */
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card p, .card ul {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.chart-placeholder,
+.stock-grid,
+.circle-chart {
+  background: #f0f4ff;
+  height: 80px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    margin: 10px auto;
+    padding: 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .topo {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .foto-perfil {
+    width: 120px;
+    height: 120px;
+  }
+
+  .editar-foto {
+    margin-left: 0;
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .box {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    margin-top: 10px;
+  }
+
+  .info-container {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .info {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .social-icons a {
+    font-size: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario {
+    text-align: center;
+    margin: 20px auto 0;
+  }
+
+  button {
+    width: 100%;
+    margin: 5px 0;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .foto-perfil {
+    width: 100px;
+    height: 100px;
+  }
+
+  .editar-foto {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
+
+  .card p, .card ul {
+    font-size: 0.85rem;
+  }
+
+  .chart-placeholder,
+  .stock-grid,
+  .circle-chart {
+    height: 60px;
+  }
+}
+
+</style>
+<body>
+   <div class="cards-grid">
+  <div class="card">
+         <div class="topo">
+    
+    <div class="foto-container">
+      <img src="https://via.placeholder.com/150" class="foto-perfil" id="fotoPreview">
+      <label for="fotoInput" class="editar-foto"><i class="fa fa-camera"></i></label>
+      <input type="file" id="fotoInput" accept="image/*" hidden>
+      <h2 id="nome">Nome do Usuário</h2>
+    </div>
+    <div class="box">
+    <div class="info-container" id="infoView">
+      <div class="info"><strong>Email:</strong> <span id="email">exemplo@email.com</span></div>
+      <div class="info"><strong>Telefone:</strong> <span id="telefone">0000-0000</span></div>
+      <div class="info"><strong>CPF:</strong> <span id="cpf">***.***.***-**</span></div>
+      <div class="info"><strong>CNPJ:</strong> <span id="cnpj">00.000.000/0000-00</span></div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div> <div>
+      <button onclick="toggleForm()" style="margin-top: 140px;">Editar</button>
+    </div>
+  </div>
+</div>
+  <div id="formulario" class="formulario">
+    <div class="form-grid">
+      <div>
+        <label for="nomeCompleto">Nome Completo</label>
+        <input type="text" id="nomeCompleto" placeholder="Nome Completo">
+      </div>
+      <div>
+        <label for="editEmail">Email</label>
+        <input type="email" id="editEmail" placeholder="Email">
+      </div>
+      <div>
+        <label for="editTelefone">Telefone</label>
+        <input type="text" id="editTelefone" placeholder="Telefone">
+      </div>
+      <div>
+        <label for="editCPF">CPF</label>
+        <input type="text" id="editCPF" placeholder="CPF">
+      </div>
+      <div>
+        <label for="editCNPJ">CNPJ</label>
+        <input type="text" id="editCNPJ" placeholder="CNPJ">
+      </div>
+      <div>
+        <label for="cep">CEP</label>
+        <input type="text" id="cep" placeholder="CEP">
+      </div>
+      <div>
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" placeholder="Cidade">
+      </div>
+      <div>
+        <label for="estado">Estado</label>
+        <input type="text" id="estado" placeholder="Estado">
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button onclick="salvar()">Salvar</button>
+      <button onclick="toggleForm()">Cancelar</button>
+    </div>
+  </div>
+</div>
+  
+  
+  <div class="card">
+    
+  </div>
+  
+  <div class="card">
+    
+  </div>
+  
+  <div class="card">
+    
+  </div>
+</div>
+</div>
+</body>
+<script>
+    
+function toggleForm() {
+  const form = document.getElementById('formulario');
+  form.style.display = form.style.display === 'block' ? 'none' : 'block';
+}
+
+function salvar() {
+  const dados = {
+    nome: document.getElementById('nomeCompleto').value,
+    email: document.getElementById('editEmail').value,
+    telefone: document.getElementById('editTelefone').value,
+    cpf: document.getElementById('editCPF').value,
+    cnpj: document.getElementById('editCNPJ').value,
+    cidade: document.getElementById('cidade').value,
+    estado: document.getElementById('estado').value,
+    cep: document.getElementById('cep').value
+  };
+  localStorage.setItem('usuarioMEI', JSON.stringify(dados));
+  preencherDados();
+  toggleForm();
+}
+
+function preencherDados() {
+  const dados = JSON.parse(localStorage.getItem('usuarioMEI'));
+  if (dados) {
+    document.getElementById('nome').textContent = dados.nome || '';
+    document.getElementById('email').textContent = dados.email || '';
+    document.getElementById('telefone').textContent = dados.telefone || '';
+    document.getElementById('cpf').textContent = dados.cpf || '';
+    document.getElementById('cnpj').textContent = dados.cnpj || '';
+
+    document.getElementById('nomeCompleto').value = dados.nome || '';
+    document.getElementById('editEmail').value = dados.email || '';
+    document.getElementById('editTelefone').value = dados.telefone || '';
+    document.getElementById('editCPF').value = dados.cpf || '';
+    document.getElementById('editCNPJ').value = dados.cnpj || '';
+    document.getElementById('cidade').value = dados.cidade || '';
+    document.getElementById('estado').value = dados.estado || '';
+    document.getElementById('cep').value = dados.cep || '';
+  }
+}
+
+function carregarFoto() {
+  const foto = localStorage.getItem('fotoPerfil');
+  if (foto) {
+    document.getElementById('fotoPreview').src = foto;
+  }
+}
+
+document.getElementById('fotoInput').addEventListener('change', function () {
+  const file = this.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const imgData = e.target.result;
+      document.getElementById('fotoPreview').src = imgData;
+      localStorage.setItem('fotoPerfil', imgData);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+window.addEventListener('load', () => {
+  preencherDados();
+  carregarFoto();
+});
+
+</script>
+</html>
